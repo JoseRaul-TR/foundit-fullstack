@@ -12,7 +12,15 @@ allowBuilds:
 # minimum-release-age gate. happy-dom 20.11.6 arrived for #200's test setup.
 minimumReleaseAgeExclude:
   - happy-dom@20.11.6
+  - postcss-calc@11.3.0
 overrides:
   vue-router: ^5.2.0
   typescript: ^6.0.3
   tar: 7.5.21
+  # Transitive advisories left after #409 (#371). Remove once the parents
+  # depend on a patched version themselves.
+  cross-spawn: ^7.1.0
+  effect: ^3.22.1
+  glob@>=13.0.5 <=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  esbuild@>=0.27.3 <0.28.1: ^0.28.1
