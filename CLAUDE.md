@@ -19,9 +19,9 @@ It is an examensarbete. Delivery is 18 December 2026.
 ## Languages
 
 - Code, comments, commit messages, issues and pull requests: **English**.
-- `DEVLOG.md`: **English** (Swedish until 1 December 2026; the earlier entries
-  are being translated). The Loggbok, kept outside the repository for the
-  examensarbete, stays in Swedish.
+- `DEVLOG.md`: **English** from 1 December 2026; earlier entries are in
+  Swedish. The Loggbok, kept outside the repository for the examensarbete,
+  stays in Swedish.
 - The app itself: English, Spanish and Swedish. Every user-facing string goes
   in all three locale files; `apps/web/tests/i18n-parity.test.ts` fails the
   build if their keys differ.

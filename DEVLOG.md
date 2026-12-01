@@ -1,12 +1,15 @@
 # DEVLOG — FoundIt Fullstack Web
 
-Utvecklingsdagbok för FoundIt — en fullstack-webbapplikation för att
-upptäcka var man kan se filmer och TV-serier på streamingtjänster globalt.
+Development log for FoundIt, a full-stack web application for finding out
+where films and series can be watched on streaming services around the world.
+
+> Entries before 1 December 2026 are in Swedish.
 
 - **Repo:** [foundit-fullstack](https://github.com/JoseRaul-TR/foundit-fullstack)
-- **Projektboard:** [FoundIt — Fullstack Development](https://github.com/users/JoseRaul-TR/projects/4)
-- **Stack:** Nuxt 4 · Vue 3 · Express · PostgreSQL · Prisma · Better Auth
-- **Deploy:** Vercel (frontend) · Railway (backend + DB)
+- **Project board:** [FoundIt — Fullstack Development](https://github.com/users/JoseRaul-TR/projects/4)
+- **Stack:** Nuxt 4 · Vue 3 · Express 5 · PostgreSQL · Prisma 7 · Better Auth
+- **Deploy:** Render (one Docker web service serving both apps) · Neon (PostgreSQL)
+- **Live:** [foundit-fullstack.onrender.com](https://foundit-fullstack.onrender.com)
 
 ---
 
