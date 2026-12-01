@@ -3,14 +3,37 @@ import { LOCALE_TO_TMDB_LANG, type SupportedLocale } from "@foundit/types";
 import { env } from "@/config/env";
 import { AppError } from "@/middleware/errorHandler";
 
-const TMDB_BASE_URL = "https://api.themoviedb.org/3";
+const TMDB_ORIGIN = "https://api.themoviedb.org";
+const TMDB_BASE_URL = `${TMDB_ORIGIN}/3`;
 const TMDB_TIMEOUT_MS = 10_000;
 
 type TmdbRequestParams = Record<string, string | number | boolean | undefined>;
 
-function buildUrl(path: string, params: TmdbRequestParams): string {
+/**
+ * The shape every TMDB path we call has: lowercase words and numeric ids,
+ * separated by single slashes — `/movie/550`, `/tv/1399/season/2`,
+ * `/watch/providers/regions`. Nothing else is accepted.
+ *
+ * Every caller already builds its path from constants and ids that Zod has
+ * parsed as integers, so this rejects nothing today. It exists so that the
+ * guarantee lives here, in the one function that builds the URL, rather than
+ * in a dozen call sites: a future caller that interpolates a string cannot
+ * add `..`, `?`, `#`, `@` or a host to the request (CodeQL js/request-forgery,
+ * code scanning alert #3).
+ */
+const TMDB_PATH_PATTERN = /^(?:\/(?:[a-z_]+|\d+))+$/;
+
+export function buildTmdbUrl(path: string, params: TmdbRequestParams): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  if (!TMDB_PATH_PATTERN.test(normalizedPath)) {
+    throw new AppError("Invalid TMDB path", 500);
+  }
+
   const url = new URL(`${TMDB_BASE_URL}${normalizedPath}`);
+  // Belt and braces: whatever the path was, the request goes to TMDB.
+  if (url.origin !== TMDB_ORIGIN) {
+    throw new AppError("Invalid TMDB path", 500);
+  }
 
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) {
@@ -36,7 +59,7 @@ export async function fetchTmdb<T>(
 
   let response: Response;
   try {
-    response = await fetch(buildUrl(path, params), {
+    response = await fetch(buildTmdbUrl(path, params), {
       method: "GET",
       headers: {
         Authorization: `Bearer ${env.TMDB_API_KEY}`,
