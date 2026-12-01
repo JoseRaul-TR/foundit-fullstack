@@ -5,7 +5,14 @@ import {
   dehydrate,
   QueryClient,
   VueQueryPlugin,
+  type DehydratedState,
 } from "@tanstack/vue-query";
+
+declare module "#app" {
+  interface NuxtPayload {
+    vueQueryState?: DehydratedState;
+  }
+}
 
 export default defineNuxtPlugin((nuxtApp) => {
   const queryClient = new QueryClient({
@@ -40,6 +47,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     });
   }
   if (import.meta.client) {
-    hydrate(queryClient, nuxtApp.payload.vueQueryState);
+    const state = nuxtApp.payload.vueQueryState;
+    if (state) hydrate(queryClient, state);
   }
 });

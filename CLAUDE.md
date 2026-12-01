@@ -50,7 +50,7 @@ One leftover: `GenresResponse` in `packages/types/src/catalog.ts` is
 | Backend      | Node.js 26.12.1, Express 5                                 |
 | Database     | PostgreSQL (18 locally and in CI, Neon in production)      |
 | ORM          | Prisma 7 with the `pg` driver adapter                      |
-| Auth         | Better Auth 1.6 (email/password + Google OAuth)            |
+| Auth         | Better Auth 1.7 (email/password + Google OAuth)            |
 | Monorepo     | pnpm 11 workspaces                                         |
 | Shared types | `packages/types` (`@foundit/types`), raw TypeScript source |
 | State        | Pinia, TanStack Query (vue-query)                          |
@@ -527,7 +527,7 @@ pnpm --filter foundit-web dev          # web only (port 3000)
 
 pnpm --filter foundit-api db:migrate   # prisma migrate dev
 pnpm --filter foundit-api db:generate  # regenerate the Prisma client
-pnpm --filter foundit-api db:seed      # two test users with sample data
+pnpm --filter foundit-api db:seed      # two test users with sample data (local DB only)
 pnpm --filter foundit-api db:studio    # Prisma Studio
 
 pnpm typecheck                         # every workspace package
@@ -541,8 +541,10 @@ Run them before opening a pull request. CI does not build either app (#387),
 so a change that typechecks but breaks `nuxt build` or the `Dockerfile` is only
 found on deploy — build locally when touching either.
 
-The seed creates accounts with published passwords. It is for a local
-database only.
+The seed is for a local database only: it refuses to run when `NODE_ENV` is
+`production` or when `DATABASE_URL` does not point at this machine (#406).
+No password is committed — set `SEED_PASSWORD`, or it generates one per run
+and prints it.
 
 ## Measuring without instrumentation
 
