@@ -50,7 +50,7 @@ One leftover: `GenresResponse` in `packages/types/src/catalog.ts` is
 | Backend      | Node.js 26.12.1, Express 5                                 |
 | Database     | PostgreSQL (18 locally and in CI, Neon in production)      |
 | ORM          | Prisma 7 with the `pg` driver adapter                      |
-| Auth         | Better Auth 1.6 (email/password + Google OAuth)            |
+| Auth         | Better Auth 1.7 (email/password + Google OAuth)            |
 | Monorepo     | pnpm 11 workspaces                                         |
 | Shared types | `packages/types` (`@foundit/types`), raw TypeScript source |
 | State        | Pinia, TanStack Query (vue-query)                          |
