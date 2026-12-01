@@ -19,16 +19,11 @@
 </template>
 <script setup lang="ts">
 /**
- * The shell for a legal page that has content, as opposed to LegalPlaceholder,
- * which is the shell for one that does not.
+ * The shell for a legal page: /privacy and /terms. A column of prose that is
+ * read left to right, not the short centred card of the auth layout.
  *
- * Two components rather than a slot on the placeholder, for two reasons. A
- * component named Placeholder that renders a finished document has a name that
- * lies. And the layouts genuinely differ: the placeholder is a short centred
- * card, this is a column of prose that has to be read left to right.
- *
- * When /terms gets real content it switches to this one and the placeholder
- * disappears with the last page that needed it.
+ * It replaced LegalPlaceholder, which was removed with the last page that
+ * needed it (#403).
  */
 defineProps<{ title: string }>();
 const localePath = useLocalePath();

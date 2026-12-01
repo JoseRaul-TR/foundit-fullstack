@@ -398,7 +398,6 @@
   "legal": {
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
-    "underConstruction": "This page is under construction. The document will be published before launch.",
     "privacyNote": {
       "intro": "FoundIt is a student project — an examensarbete for a Yrkeshögskola programme in frontend development. A closed test round with invited testers ran from 26 August to 20 September 2026. The app has not been launched. This page describes what the app collects and what happens to it. It is short on purpose, and a full policy will replace it before any public launch.",
       "analytics": {
@@ -430,6 +429,38 @@
         "body": "Open an issue in the repository, or ask the person who invited you if you took part in the test round. Anything you want removed will be removed."
       },
       "updated": "Last updated 4 October 2026."
+    },
+    "termsNote": {
+      "intro": "FoundIt is a student project — an examensarbete for a Yrkeshögskola programme in frontend development. It is free, it sells nothing and it takes no payment. These terms apply when you create an account, and they are short on purpose: they say what the app is, what it is not, and what is expected of the people who use it.",
+      "service": {
+        "heading": "What the app is",
+        "body": "FoundIt shows where films and series can be watched on streaming services in different countries, and lets you keep a watchlist, a viewing history and ratings. It is provided as it is, without any guarantee. It runs on a free hosting plan, so the first page after a quiet period can take a minute to load, and it can be unavailable, change or be shut down without notice, for example once the degree project is finished."
+      },
+      "availability": {
+        "heading": "Where the information comes from",
+        "body": "Titles, images and streaming availability come from TMDB, whose availability data is provided by JustWatch. FoundIt is not affiliated with TMDB, JustWatch or any streaming service. The information can be incomplete or out of date, so check with the service itself before you subscribe to anything because of what you saw here."
+      },
+      "account": {
+        "heading": "Your account",
+        "body": "An account is for one person. Keep your password to yourself; what is done from your account is your responsibility. You can delete the account at any time from your profile page. Deletion is immediate and permanent: your lists, history and ratings go with it, and they cannot be restored. What the app stores and why is described in the privacy policy."
+      },
+      "use": {
+        "heading": "Using it fairly",
+        "body": "Do not try to disrupt the app, overload it, read other people's data or get around its limits, and do not use it to collect data automatically. Accounts used that way can be removed."
+      },
+      "liability": {
+        "heading": "Responsibility",
+        "body": "As far as the law allows, the project takes no responsibility for loss caused by using the app or by relying on its information. Nothing in these terms limits the rights you have as a consumer under the law of the country you live in."
+      },
+      "changes": {
+        "heading": "Changes",
+        "body": "These terms can change, and the date at the bottom of the page shows when they last did. Accounts created before 1 December 2026 were asked to accept terms that had not yet been written; these are the terms that apply to them from that date, and anyone who does not accept them can delete their account."
+      },
+      "contact": {
+        "heading": "Questions",
+        "body": "Open an issue in the repository."
+      },
+      "updated": "Last updated 1 December 2026."
     }
   }
 }
