@@ -1,23 +1,51 @@
 // apps/api/prisma/seed.ts
+// Seeds a LOCAL database with two test users and sample data.
+//
+// It refuses to run in production or against a database that is not on this
+// machine (#406): the repository is public, so anything it creates on a real
+// deployment would be an account anyone could find.
+//
 // Note: importing from ../src pulls in config/env (dotenv from monorepo root),
 // the shared Prisma singleton and the Better Auth instance — no local setup needed.
+// Neither import touches the network: the pool connects on the first query.
+import { randomBytes } from "node:crypto";
+import { env } from "../src/config/env";
 import { auth } from "../src/lib/auth";
 import prisma, { pool } from "../src/lib/prisma";
 
-// ─── Test credentials (documented in DEVLOG) ─────────────────────────────────
-// Better Auth requires passwords of at least 8 characters.
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+/** Throws unless this run targets a local, non-production database. */
+function assertLocalDatabase() {
+  if (env.NODE_ENV === "production") {
+    throw new Error("Refusing to seed: NODE_ENV is production.");
+  }
+  const host = new URL(env.DATABASE_URL).hostname;
+  if (!LOCAL_HOSTS.has(host)) {
+    throw new Error(
+      `Refusing to seed: DATABASE_URL points at "${host}", not a local database.`,
+    );
+  }
+}
+
+// ─── Test users ──────────────────────────────────────────────────────────────
+// No password is committed. SEED_PASSWORD sets one for both users, so it can
+// stay the same between runs; otherwise each run generates one and prints it.
+// Better Auth requires at least 8 characters.
+const seedPassword =
+  process.env.SEED_PASSWORD ?? randomBytes(12).toString("base64url");
+
+if (seedPassword.length < 8) {
+  throw new Error("SEED_PASSWORD must be at least 8 characters.");
+}
+
 const TEST_USERS = [
-  {
-    email: "testuser1@foundit.dev",
-    password: "test1234",
-    name: "Test User 1",
-  },
-  {
-    email: "testuser2@foundit.dev",
-    password: "test5678",
-    name: "Test User 2",
-  },
+  { email: "testuser1@foundit.dev", name: "Test User 1" },
+  { email: "testuser2@foundit.dev", name: "Test User 2" },
 ] as const;
+
+/** Emails whose account this run created, so its password is the one printed. */
+const created = new Set<string>();
 
 /**
  * Ensures a test user exists WITH working email/password credentials.
@@ -49,6 +77,7 @@ async function ensureUser(email: string, password: string, name: string) {
   }
 
   await auth.api.signUpEmail({ body: { email, password, name } });
+  created.add(email);
 
   // signUpEmail sets emailVerified: false — flip it for test users
   return prisma.user.update({
@@ -58,17 +87,18 @@ async function ensureUser(email: string, password: string, name: string) {
 }
 
 async function main() {
+  assertLocalDatabase();
   console.log("🌱 Starting seed...");
 
   // ─── Users (via Better Auth, with credentials) ────────────────────────────
   const user1 = await ensureUser(
     TEST_USERS[0].email,
-    TEST_USERS[0].password,
+    seedPassword,
     TEST_USERS[0].name,
   );
   const user2 = await ensureUser(
     TEST_USERS[1].email,
-    TEST_USERS[1].password,
+    seedPassword,
     TEST_USERS[1].name,
   );
 
@@ -226,7 +256,11 @@ async function main() {
   console.log("🌱 Seed completed successfully");
   console.log("\n🔑 Test credentials:");
   for (const u of TEST_USERS) {
-    console.log(`   ${u.email} / ${u.password}`);
+    console.log(
+      created.has(u.email)
+        ? `   ${u.email} / ${seedPassword}`
+        : `   ${u.email} — already existed, password unchanged`,
+    );
   }
 }
 
