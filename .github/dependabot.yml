@@ -45,6 +45,13 @@ updates:
       # Tailwind CSS 3 is a deliberate choice; 4 is a migration, not a bump.
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
+      # No major version bumps until the examensarbete is delivered
+      # (18 December 2026). Each one needs its changelog read and the app
+      # tested, which is not what the last two weeks are for. Security updates
+      # are not affected by `ignore`. Remove this entry after delivery; the
+      # majors waiting then are listed in the issue that tracks them.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -56,6 +63,10 @@ updates:
     commit-message:
       prefix: "ci"
       include: "scope"
+    # Same hold on majors as the npm entry above, until after delivery.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns:
