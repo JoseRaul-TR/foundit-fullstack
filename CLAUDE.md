@@ -19,7 +19,9 @@ It is an examensarbete. Delivery is 18 December 2026.
 ## Languages
 
 - Code, comments, commit messages, issues and pull requests: **English**.
-- `DEVLOG.md`: **Swedish**.
+- `DEVLOG.md`: **English** from 1 December 2026; earlier entries are in
+  Swedish. The Loggbok, kept outside the repository for the examensarbete,
+  stays in Swedish.
 - The app itself: English, Spanish and Swedish. Every user-facing string goes
   in all three locale files; `apps/web/tests/i18n-parity.test.ts` fails the
   build if their keys differ.
@@ -124,7 +126,7 @@ foundit-fullstack/
 ├── .github/workflows/ci.yml
 ├── Dockerfile                ← builds both apps into one image
 ├── docker-compose.yml        ← local Postgres only
-├── DEVLOG.md                 ← development log, in Swedish
+├── DEVLOG.md                 ← development log, in English
 └── .env.example              ← copy to .env; apps/api reads the root .env
 ```
 
@@ -407,7 +409,10 @@ the whole of account deletion (hard delete, no soft delete).
 2. **TMDB v3 for content, our own database for everything about the user.**
 3. **Highlights are computed in the backend.** It cross-references TMDB's
    providers with the user's subscriptions and marks matches `subscribed: true`.
-   Rent and buy are never "subscribed"; that is domain logic, not an omission.
+   The rule is that rent and buy never count as "subscribed". Today only the
+   detail view enforces it: `buildProviders` and the two `collectSubscribed*`
+   helpers include rent and buy, so the watchlist highlight and the new-season
+   flag count them too (#408).
 4. **Watch history is per season.** One `WatchedItem` row per season, one table
    for movies and series.
 5. **TMDB's rating and the user's rating are never combined.**
