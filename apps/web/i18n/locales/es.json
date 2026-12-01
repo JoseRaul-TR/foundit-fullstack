@@ -398,7 +398,6 @@
   "legal": {
     "terms": "Términos del servicio",
     "privacy": "Política de privacidad",
-    "underConstruction": "Esta página está en construcción. El documento se publicará antes del lanzamiento.",
     "privacyNote": {
       "intro": "FoundIt es un proyecto de estudiante: un examensarbete de un programa de Yrkeshögskola en desarrollo frontend. Entre el 26 de agosto y el 20 de septiembre de 2026 se celebró una ronda de pruebas cerrada con testers invitados. La aplicación no está lanzada. Esta página describe qué recoge la aplicación y qué pasa con ello. Es breve a propósito, y una política completa la sustituirá antes de cualquier lanzamiento público.",
       "analytics": {
@@ -430,6 +429,38 @@
         "body": "Abre un issue en el repositorio, o pregunta a quien te invitó si participaste en la ronda de pruebas. Todo lo que quieras que se borre, se borra."
       },
       "updated": "Última actualización: 4 de octubre de 2026."
+    },
+    "termsNote": {
+      "intro": "FoundIt es un proyecto de estudiante: un examensarbete de un programa de Yrkeshögskola en desarrollo frontend. Es gratuito, no vende nada y no acepta pagos. Estos términos se aplican cuando creas una cuenta, y son breves a propósito: dicen qué es la aplicación, qué no es y qué se espera de quien la usa.",
+      "service": {
+        "heading": "Qué es la aplicación",
+        "body": "FoundIt muestra dónde se pueden ver películas y series en plataformas de streaming de distintos países, y te permite llevar una lista de pendientes, un historial y valoraciones. Se ofrece tal cual, sin ninguna garantía. Funciona en un plan de alojamiento gratuito, así que la primera página tras un rato sin uso puede tardar un minuto en cargar, y puede no estar disponible, cambiar o cerrarse sin aviso, por ejemplo cuando termine el proyecto."
+      },
+      "availability": {
+        "heading": "De dónde sale la información",
+        "body": "Los títulos, las imágenes y la disponibilidad en plataformas vienen de TMDB, cuyos datos de disponibilidad proporciona JustWatch. FoundIt no está vinculada a TMDB, a JustWatch ni a ninguna plataforma de streaming. La información puede estar incompleta o desactualizada, así que compruébala en la propia plataforma antes de suscribirte a algo por lo que hayas visto aquí."
+      },
+      "account": {
+        "heading": "Tu cuenta",
+        "body": "Una cuenta es para una sola persona. No compartas tu contraseña; lo que se haga desde tu cuenta es responsabilidad tuya. Puedes borrar la cuenta cuando quieras desde tu perfil. El borrado es inmediato y definitivo: tus listas, tu historial y tus valoraciones se van con ella y no se pueden recuperar. Qué guarda la aplicación y por qué se explica en la política de privacidad."
+      },
+      "use": {
+        "heading": "Usarla de buena fe",
+        "body": "No intentes interrumpir la aplicación, sobrecargarla, leer los datos de otras personas o saltarte sus límites, ni la uses para recopilar datos de forma automática. Las cuentas que se usen así pueden eliminarse."
+      },
+      "liability": {
+        "heading": "Responsabilidad",
+        "body": "En la medida en que lo permita la ley, el proyecto no se hace responsable de pérdidas causadas por usar la aplicación o por fiarse de su información. Nada en estos términos limita los derechos que tienes como consumidor según la ley del país donde vives."
+      },
+      "changes": {
+        "heading": "Cambios",
+        "body": "Estos términos pueden cambiar, y la fecha al pie de la página indica cuándo lo hicieron por última vez. A las cuentas creadas antes del 1 de diciembre de 2026 se les pidió aceptar unos términos que aún no estaban escritos; estos son los términos que se les aplican desde esa fecha, y quien no los acepte puede borrar su cuenta."
+      },
+      "contact": {
+        "heading": "Dudas",
+        "body": "Abre un issue en el repositorio."
+      },
+      "updated": "Última actualización: 1 de diciembre de 2026."
     }
   }
 }

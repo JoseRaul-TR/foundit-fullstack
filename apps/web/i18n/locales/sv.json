@@ -398,7 +398,6 @@
   "legal": {
     "terms": "Användarvillkor",
     "privacy": "Integritetspolicy",
-    "underConstruction": "Den här sidan är under uppbyggnad. Dokumentet publiceras före lansering.",
     "privacyNote": {
       "intro": "FoundIt är ett studentprojekt — ett examensarbete på en yrkeshögskoleutbildning i frontendutveckling. En sluten testomgång med inbjudna testare pågick mellan den 26 augusti och den 20 september 2026. Appen är inte lanserad. Den här sidan beskriver vad appen samlar in och vad som händer med det. Den är kort med avsikt, och en fullständig policy ersätter den innan appen lanseras publikt.",
       "analytics": {
@@ -430,6 +429,38 @@
         "body": "Öppna ett ärende i arkivet, eller fråga den som bjöd in dig om du deltog i testomgången. Allt du vill ha borttaget tas bort."
       },
       "updated": "Senast uppdaterad 4 oktober 2026."
+    },
+    "termsNote": {
+      "intro": "FoundIt är ett studentprojekt — ett examensarbete på en yrkeshögskoleutbildning i frontendutveckling. Det är gratis, säljer ingenting och tar inte emot några betalningar. Villkoren gäller när du skapar ett konto, och de är korta med avsikt: de säger vad appen är, vad den inte är och vad som förväntas av den som använder den.",
+      "service": {
+        "heading": "Vad appen är",
+        "body": "FoundIt visar var filmer och serier finns att se på streamingtjänster i olika länder, och låter dig föra en bevakningslista, en tittarhistorik och betyg. Den tillhandahålls i befintligt skick, utan några garantier. Den körs på en gratis hostingplan, så den första sidan efter en lugn period kan ta en minut att ladda, och den kan vara otillgänglig, ändras eller stängas ner utan förvarning, till exempel när examensarbetet är klart."
+      },
+      "availability": {
+        "heading": "Var informationen kommer ifrån",
+        "body": "Titlar, bilder och tillgänglighet på streamingtjänster kommer från TMDB, vars tillgänglighetsdata levereras av JustWatch. FoundIt har ingen koppling till TMDB, JustWatch eller någon streamingtjänst. Informationen kan vara ofullständig eller inaktuell, så kontrollera med tjänsten själv innan du prenumererar på något på grund av det du såg här."
+      },
+      "account": {
+        "heading": "Ditt konto",
+        "body": "Ett konto är till för en person. Håll ditt lösenord för dig själv; det som görs från ditt konto är ditt ansvar. Du kan radera kontot när som helst från din profilsida. Raderingen sker direkt och är permanent: dina listor, din historik och dina betyg försvinner med det och kan inte återställas. Vad appen lagrar och varför beskrivs i integritetspolicyn."
+      },
+      "use": {
+        "heading": "Att använda den schysst",
+        "body": "Försök inte störa appen, överbelasta den, läsa andras uppgifter eller ta dig runt dess begränsningar, och använd den inte för att samla in data automatiskt. Konton som används så kan tas bort."
+      },
+      "liability": {
+        "heading": "Ansvar",
+        "body": "Så långt lagen tillåter tar projektet inget ansvar för förluster som orsakas av att appen används eller av att man förlitar sig på dess information. Ingenting i villkoren begränsar de rättigheter du har som konsument enligt lagen i det land där du bor."
+      },
+      "changes": {
+        "heading": "Ändringar",
+        "body": "Villkoren kan ändras, och datumet längst ner på sidan visar när det senast skedde. Konton som skapades före den 1 december 2026 ombads godkänna villkor som ännu inte var skrivna; det är de här villkoren som gäller för dem från det datumet, och den som inte godkänner dem kan radera sitt konto."
+      },
+      "contact": {
+        "heading": "Frågor",
+        "body": "Öppna ett ärende i arkivet."
+      },
+      "updated": "Senast uppdaterad 1 december 2026."
     }
   }
 }
