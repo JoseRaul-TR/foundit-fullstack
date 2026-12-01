@@ -63,7 +63,7 @@ jobs:
       # install:false because we run the install ourselves below — the action
       # would otherwise do it implicitly, and the explicit --frozen-lockfile
       # is worth keeping visible.
-      - uses: pnpm/setup@v1
+      - uses: pnpm/setup@v3
         with:
           runtime: node
           node-version-file: .nvmrc
