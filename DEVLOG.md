@@ -3,7 +3,7 @@
 Development log for FoundIt, a full-stack web application for finding out
 where films and series can be watched on streaming services around the world.
 
-> Entries before 1 December 2026 are in Swedish.
+> Entries before 14 November 2026 are in Swedish.
 
 - **Repo:** [foundit-fullstack](https://github.com/JoseRaul-TR/foundit-fullstack)
 - **Project board:** [FoundIt — Fullstack Development](https://github.com/users/JoseRaul-TR/projects/4)
