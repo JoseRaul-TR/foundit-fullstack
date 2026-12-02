@@ -12,7 +12,7 @@ below from it.
 
 ## Window
 
-|          |                                                                                                 |
+| Event    | Details                                                                                         |
 | -------- | ----------------------------------------------------------------------------------------------- |
 | Opened   | 2026-08-26 16:16 CEST (14:16 UTC), five posts until 16:39                                       |
 | Closed   | 2026-09-20 09:00 CEST (07:00 UTC), when the form stopped accepting responses                    |
@@ -32,7 +32,7 @@ publishing, and it sits outside the window.
 Umami reports **60 visitors, 119 visits, 768 pageviews**. Three quarters of
 that is not what the round measured.
 
-|                                   |           |
+| Step                              | Visitors  |
 | --------------------------------- | --------- |
 | Umami's figure                    | 60        |
 | less automated clients            | −16       |
@@ -145,7 +145,7 @@ qualification.
 
 Free instance hours on Render, one service:
 
-|                        |                                |
+| Period                 | Instance hours                 |
 | ---------------------- | ------------------------------ |
 | August                 | 683.15 h of 744 possible (92%) |
 | September, to the 20th | 226.67 h                       |

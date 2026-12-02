@@ -41,12 +41,10 @@ FoundIt answers that question for one title at a time and for a whole watchlist 
 
 ## Screenshots
 
-<!-- PLACEHOLDERS — see docs/screenshots/README.md for all eight and how to capture them. -->
-
-|                                                         |                                                                          |                                                 |
-| :-----------------------------------------------------: | :----------------------------------------------------------------------: | :---------------------------------------------: |
-|    ![Search results](docs/screenshots/02-search.png)    | ![Detail view with providers](docs/screenshots/03-detail-providers.png)  | ![Watchlist](docs/screenshots/05-watchlist.png) |
-| **Search** — films, series and the people who make them | **Detail** — where to watch, per country, with your services highlighted |  **Watchlist** — saved titles on your services  |
+|                      Search                       |                                 Detail                                  |                    Watchlist                    |
+| :-----------------------------------------------: | :---------------------------------------------------------------------: | :---------------------------------------------: |
+| ![Search results](docs/screenshots/02-search.png) | ![Detail view with providers](docs/screenshots/03-detail-providers.png) | ![Watchlist](docs/screenshots/05-watchlist.png) |
+|    Films, series and the people who make them     |       Where to watch, per country, with your services highlighted       |          Saved titles on your services          |
 
 More in [`docs/screenshots/`](docs/screenshots/README.md).
 
