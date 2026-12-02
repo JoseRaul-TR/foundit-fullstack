@@ -19,7 +19,7 @@ It is an examensarbete. Delivery is 18 December 2026.
 ## Languages
 
 - Code, comments, commit messages, issues and pull requests: **English**.
-- `DEVLOG.md`: **English** from 1 December 2026; earlier entries are in
+- `DEVLOG.md`: **English** from 14 November 2026; earlier entries are in
   Swedish. The Loggbok, kept outside the repository for the examensarbete,
   stays in Swedish.
 - The app itself: English, Spanish and Swedish. Every user-facing string goes
@@ -122,7 +122,8 @@ foundit-fullstack/
 │       ├── public/
 │       └── tests/
 ├── packages/types/           ← @foundit/types
-├── docs/                     ← data-model.dbml/.png, test-round-2026-08/
+├── docs/                     ← API.md, DEVELOPMENT.md, data model, screenshots/,
+│                               test-round-2026-08/
 ├── .github/workflows/ci.yml
 ├── Dockerfile                ← builds both apps into one image
 ├── docker-compose.yml        ← local Postgres only
@@ -180,6 +181,9 @@ the raw body.
   validation — a `ZodError` becomes a 400 with field details by itself.
   Express 5 forwards rejected promises, so handlers are plain `async`
   functions with no wrapper.
+  `docs/API.md` lists every endpoint with its success shape and the errors it
+  can return, message for message: a new route or a new `AppError` belongs
+  there too.
 - **`lang`.** Every endpoint takes our `SupportedLocale` (`en`/`es`/`sv`), not
   a TMDB language code, and maps it with `LOCALE_TO_TMDB_LANG`. An unknown
   value falls back to `en` rather than failing.
