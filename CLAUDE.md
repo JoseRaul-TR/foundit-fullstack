@@ -571,8 +571,8 @@ The server itself logs nothing about requests (#275).
 - **Board:** https://github.com/users/JoseRaul-TR/projects/4 — fields
   `Status`, `Priority` (Critical/High/Medium/Low) and `Size` (XS–XL).
 - **Milestones:** `Delivery` (18 December 2026) for what the examensarbete
-  needs; `After delivery` for everything else. Issues labelled `Exploration`
-  carry no milestone, priority or size by definition.
+  needs; `After delivery` for everything else, `Exploration` issues included.
+  Those carry no priority or size: they are open questions, not sized work.
 - **From a terminal:**
 
   ```bash
