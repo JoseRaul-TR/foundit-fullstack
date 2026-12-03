@@ -33,11 +33,25 @@
         />
       </a>
 
-      <!-- Required notice, kept in English exactly as specified by
-           TMDB's terms — not run through i18n, since this is a fixed
-           legal notice, not app copy. -->
+      <!-- TMDB's required notice. Translated, like the rest of the page. -->
       <p class="text-sm leading-relaxed text-secondary">
         {{ $t("about.text") }}
+      </p>
+
+      <!-- TMDB's provider data comes from JustWatch and its terms require
+           that source to be named wherever the data is used. The same line
+           sits under "Where to watch" in ProvidersSection; it is repeated
+           here so the attribution is also reachable without opening a title. -->
+      <p class="text-sm leading-relaxed text-secondary">
+        {{ $t("mediaDetail.justWatchAttribution") }}
+        <a
+          href="https://www.justwatch.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-primary underline"
+        >
+          JustWatch
+        </a>
       </p>
     </section>
   </div>
